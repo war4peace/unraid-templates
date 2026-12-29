@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<!--
+  OmniChest 3D's Unraid template. Users get the template from the
+  repository unraid-templates, and the manual's page Installing says how
+  to use it.
+
+  - Unraid's rules for a published template: the overview is plain text, the
+    icon and the pictures are on GitHub, and a starting value stands in
+    Default, with the element itself empty.
+  - ExtraParams: Restart from the container's menu waits 60 seconds for
+    the tool to stop (Unraid's Stop uses Settings → Docker's timeout);
+    half Docker's usual CPU share; 8,192 threads, written with a space so
+    Unraid leaves out its own 2,048.
+-->
+<Container version="2">
+  <Name>omnichest-3d</Name>
+  <Repository>war4peace/omnichest-3d:latest</Repository>
+  <Registry>https://hub.docker.com/r/war4peace/omnichest-3d</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/war4peace/omnichest-3d/issues</Support>
+  <Project>https://github.com/war4peace/omnichest-3d</Project>
+  <Overview>OmniChest 3D is a library manager for 3D-printing models. The tool runs on your own server, turns the archives you download into tidy libraries, and displays every model in your web browser. The tool can also open models in your slicer, monitor Klipper printers, and match the colors of a project with your filaments in Spoolman.
+
+After the install, open the web interface. A wizard creates your admin account, asks a few questions and adds your first library. The tool sees only the folders that this template maps.
+
+The Unpacking folder holds archives while they are unpacked. The default folder is in the app data, which is often on a small disk. The tool unpacks only while 54 GB stay free there, so choose a folder on a disk with enough space.
+
+You can stop the container at any time, even while the tool is performing an activity. Adding a library and drawing thumbnails continue at the next start. An import stops where it is: finished packs stay in the library, and the other downloads wait for the next import.</Overview>
+  <Category>Productivity: Tools:Utilities</Category>
+  <ExtraSearchTerms>STL 3MF 3D printing print models library thumbnails slicer filament Spoolman Klipper Moonraker</ExtraSearchTerms>
+  <WebUI>http://[IP]:[PORT:9791]/</WebUI>
+  <TemplateURL/>
+  <Icon>https://raw.githubusercontent.com/war4peace/unraid-templates/main/icons/omnichest-3d.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/war4peace/omnichest-3d/main/docs/manual/pictures/finding-packs.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/war4peace/omnichest-3d/main/docs/manual/pictures/pack-page.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/war4peace/omnichest-3d/main/docs/manual/pictures/pack-page-colors.webp</Screenshot>
+  <ExtraParams>--cpu-shares=512 --stop-timeout=60 --pids-limit 8192</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="Web interface" Target="9791" Default="9791" Mode="tcp" Description="The port of the web interface." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Library" Target="/libraries/models" Default="" Mode="rw" Description="The folder that holds your model packs. Each further library needs a Path of its own under /libraries." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Download folder" Target="/downloads" Default="" Mode="rw" Description="The folder that receives your downloads. An import deletes each download after its models are in a library." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Unpacking" Target="/scratch" Default="/mnt/user/appdata/omnichest-3d/scratch" Mode="rw" Description="The folder where the tool unpacks archives. Choose a disk with room for your largest download. The tool unpacks only while 54 GB stay free there." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="App data" Target="/config" Default="/mnt/user/appdata/omnichest-3d" Mode="rw" Description="The settings, the log, the thumbnails and the database. Never choose a folder on a network share." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Backups" Target="/backups" Default="" Mode="rw" Description="The folder for the daily backups of the database. If this field is empty, the backups go beside the database." Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="External backups" Target="/external-backups" Default="" Mode="rw" Description="A folder on another disk or another server, for a second backup. If this field is empty, the tool makes no second backup." Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="Print folder" Target="/prints/sliced" Default="" Mode="rw" Description="A folder of sliced files that are not in a library. After the install, add the folder on Admin / Settings, under Printers. Each further folder needs a Path of its own under /prints." Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="Spoolman address" Target="OMNICHEST_SPOOLMAN_URL" Default="" Mode="" Description="The address of your Spoolman, such as http://192.0.2.10:7912. An address saved on Admin / Settings replaces this address." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Database" Target="/database" Default="" Mode="rw" Description="A folder for the database alone, such as a folder on a faster disk. If this field is empty, the database is in the app data." Type="Path" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="The user the tool runs as. 99 is Unraid's nobody." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="The group the tool runs as. 100 is Unraid's users." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+</Container>
